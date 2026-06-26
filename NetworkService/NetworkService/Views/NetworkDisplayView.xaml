@@ -1,0 +1,85 @@
+<UserControl x:Class="NetworkService.Views.NetworkDisplayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:NetworkService.Model"
+             mc:Ignorable="d"
+             d:DesignHeight="680" d:DesignWidth="400">
+    <UserControl.Resources>
+        <HierarchicalDataTemplate DataType="{x:Type model:TypeGroup}" ItemsSource="{Binding Members}">
+            <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+        </HierarchicalDataTemplate>
+        <DataTemplate DataType="{x:Type model:Entity}">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{Binding Type.ImagePath}" Width="40" Height="40"
+                       Stretch="Uniform" Margin="0,0,6,0" />
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NodeTemplate" DataType="{x:Type model:Entity}">
+            <Grid Background="Transparent">
+                <!-- Slika je centrirana na sredinu Canvas-a (isto sto i linije gadjaju);
+                     tekst je odvojen u StackPanel pri dnu da ne pomera centar slike. -->
+                <Border x:Name="StatusBorder" Width="42" Height="42" CornerRadius="8"
+                        BorderThickness="2" BorderBrush="Transparent"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="{Binding Type.ImagePath}" Width="34" Height="34"
+                           Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,2">
+                    <TextBlock x:Name="IdText" Text="{Binding Id, StringFormat='ID: {0}'}"
+                               FontSize="9" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="ValueText" Text="{Binding Value, StringFormat='Val: {0:0.#}'}"
+                               FontSize="9" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsValid}" Value="False">
+                    <Setter TargetName="StatusBorder" Property="BorderBrush" Value="Red" />
+                    <Setter TargetName="ValueText" Property="Foreground" Value="Red" />
+                    <Setter TargetName="ValueText" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Network Overview"
+                   FontSize="24" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,12" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0"
+                    ClipToBounds="True">
+                <TreeView x:Name="EntitiesTree"
+                          ItemsSource="{Binding TreeGroups}"
+                          BorderThickness="0" Background="Transparent" Padding="4" />
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Canvas x:Name="LinesCanvas" IsHitTestVisible="False" />
+                    <UniformGrid x:Name="CellsGrid" Rows="4" Columns="3" Margin="6" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Margin="0,8,0,0" TextWrapping="Wrap"
+                   FontSize="10" Foreground="Gray"
+                   Text="Drag an entity from the list onto the grid. Click two nodes to connect them. Drag a node back to the list to remove it." />
+    </Grid>
+</UserControl>

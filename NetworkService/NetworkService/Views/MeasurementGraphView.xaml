@@ -1,0 +1,32 @@
+<UserControl x:Class="NetworkService.Views.MeasurementGraphView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="680" d:DesignWidth="400">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Valve Graph"
+                   FontSize="24" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,12" />
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Select entity Name:"
+                       HorizontalAlignment="Center" Margin="0,0,0,6" />
+            <ComboBox ItemsSource="{Binding Entities}"
+                      SelectedItem="{Binding SelectedEntity}"
+                      DisplayMemberPath="Name"
+                      ToolTip="Select an entity to display the graph" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" ClipToBounds="True">
+            <Canvas x:Name="PlotCanvas" Background="Transparent" />
+        </Border>
+    </Grid>
+</UserControl>
